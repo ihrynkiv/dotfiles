@@ -27,25 +27,22 @@ local function handleApp(appName)
 		end
 	end
 
-	if app and app:isRunning() then
-		local win = app:mainWindow()
-
-		if win then
-			focusAndMove(win)
-		else
-			app:activate()
-		end
-	else
-		hs.application.launchOrFocus(appName)
-
-		hs.timer.doAfter(0.6, function()
-			local launchedApp = hs.application.get(appName)
-			if launchedApp then
-				local win = launchedApp:mainWindow()
-				focusAndMove(win)
-			end
-		end)
+	if app and app:isRunning() and app:mainWindow() then
+		focusAndMove(app:mainWindow())
+		return
 	end
+
+	-- Not running, or running with no window: "open" launches or reopens it,
+	-- the same as the terminal command
+	local flag = appName:find("%.") and "-b" or "-a"
+	hs.execute('/usr/bin/open ' .. flag .. ' "' .. appName .. '"')
+
+	hs.timer.doAfter(1, function()
+		local launchedApp = hs.application.get(appName)
+		if launchedApp then
+			focusAndMove(launchedApp:mainWindow())
+		end
+	end)
 end
 
 -- App list with hotkeys
@@ -56,11 +53,11 @@ local apps = {
 	D = "Telegram",
 	I = "IntelliJ IDEA",
 	T = "Ghostty",
-	M = "Spotify",
+	M = "rocks.spotifast.Spotifast",
 	S = "Slack",
 	O = "Obsidian",
 	P = "Postman",
-	Z = "zoom.us",
+	Z = "us.zoom.xos",
 }
 
 function app_manager.init(hyper)
