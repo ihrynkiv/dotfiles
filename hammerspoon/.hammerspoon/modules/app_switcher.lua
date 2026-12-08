@@ -8,7 +8,7 @@ local chooser = nil
 
 -- List of apps that already have hotkeys (from app_manager)
 local appsWithHotkeys = {
-	"Arc",
+	"Brave Browser",
 	"Zed",
 	"Claude",
 	"Telegram",

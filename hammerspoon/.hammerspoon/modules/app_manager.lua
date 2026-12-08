@@ -48,7 +48,7 @@ end
 -- App list with hotkeys
 local apps = {
 	A = "Claude",
-	B = "Arc",
+	B = "Brave Browser",
 	C = "Zed",
 	D = "Telegram",
 	I = "IntelliJ IDEA",
