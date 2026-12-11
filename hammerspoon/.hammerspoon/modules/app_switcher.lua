@@ -8,8 +8,8 @@ local chooser = nil
 
 -- List of apps that already have hotkeys (from app_manager)
 local appsWithHotkeys = {
-	"Brave Browser",
-	"Zed",
+	"Dia",
+	"Visual Studio Code",
 	"Claude",
 	"Telegram",
 	"Postman",
