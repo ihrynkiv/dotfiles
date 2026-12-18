@@ -15,7 +15,7 @@ local appsWithHotkeys = {
 	"Postman",
 	"IntelliJ IDEA",
 	"iTerm2",
-	"Spotifast",
+	"Spotify",
 	"Slack",
 	"Obsidian",
 	"zoom.us",

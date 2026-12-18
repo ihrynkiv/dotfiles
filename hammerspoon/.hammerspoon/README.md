@@ -43,7 +43,7 @@ Handles application launching, focusing, and window management.
 - C: Cursor
 - I: IntelliJ IDEA
 - T: iTerm
-- M: Spotifast
+- M: Spotify
 - S: Slack
 - O: Obsidian
 - Z: Zoom
